@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Market — Spot the Seven</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1 id="game-title">Ember Market</h1>
+        <p id="game-subtitle">SPOT THE SEVEN &middot; a twin-picture hunt</p>
+      </div>
+    </div>
+    <div id="counter-pill" aria-live="polite">
+      <strong id="found-counter">0 of 7 found</strong>
+      <span id="remain-counter">7 remain</span>
+    </div>
+    <div id="stats">
+      <div class="stat"><label>TIME</label><strong id="timer">2:30</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="stat"><label>COMBO</label><strong id="combo">x1</strong></div>
+      <div class="stat"><label>BEST</label><strong id="best">0</strong></div>
+    </div>
+  </header>
+
+  <section id="level-bar">
+    <div id="level-name">Level 1 &middot; Ember Market at Dusk</div>
+    <div id="progress-track" aria-hidden="true"><div id="progress-fill"></div></div>
+    <div id="found-dots" aria-hidden="true"></div>
+    <div id="toolbar">
+      <button id="hint-button" type="button">Hint (H) &middot; 3</button>
+      <button id="pause-button" type="button">Pause (P)</button>
+      <button id="restart-button" type="button">Restart (R)</button>
+      <button id="sound-button" type="button">Sound on (M)</button>
+    </div>
+  </section>
+
+  <section id="stage">
+    <figure class="panel-wrap" id="left-wrap">
+      <figcaption><span class="panel-tag">ORIGINAL</span><span class="panel-hint">click a difference</span></figcaption>
+      <canvas id="left-panel" width="600" height="450" aria-label="Original picture"></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-wrap" id="right-wrap">
+      <figcaption><span class="panel-tag alt">TWIN</span><span class="panel-hint">or click here instead</span></figcaption>
+      <canvas id="right-panel" width="600" height="450" aria-label="Twin picture with differences"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <p id="overlay-kicker">EMBER MARKET</p>
+        <h2 id="overlay-title">Spot the Seven</h2>
+        <p id="overlay-text">Two pictures, a handful of quiet changes.</p>
+        <div id="overlay-stats"></div>
+        <div id="difficulty-row" role="group" aria-label="Difficulty">
+          <button type="button" data-difficulty="relaxed">Relaxed</button>
+          <button type="button" data-difficulty="normal" class="chosen">Normal</button>
+          <button type="button" data-difficulty="expert">Expert</button>
+        </div>
+        <button id="overlay-action" type="button">Start hunting</button>
+        <p id="overlay-keys">Mouse to mark &middot; H hint &middot; P pause &middot; R restart &middot; 1-6 level &middot; M sound</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="bottombar">
+    <nav id="level-picker" aria-label="Levels"></nav>
+    <p id="message" aria-live="polite">Find every change hiding in the twin picture. Click either panel — a wrong click costs 5 seconds, a hint costs 75 points.</p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
